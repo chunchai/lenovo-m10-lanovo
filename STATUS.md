@@ -6,9 +6,10 @@
 
 - 型號：Lenovo Smart Display M10（日本 ZA4T0001JP / **SD-X501F**），LANovo 代號 `m10`
 - 面板：10.1 吋 **800×1280**（直向原生），觸控 `goodix-ts`
-- 原本照 XDA 刷 blueberry（SD-X701B）的 Android 8.1 Debug 韌體 5307861：
-  - 觸控偏移（goodix DT 參數是 800×1200，實際回報到 1275）
-  - 相機/音效異常
+- 原本照 XDA 刷 blueberry（非日版、SD-X701B）的 Android 8.1 Debug 韌體 5307861：
+  - **觸控偏移**（goodix DT 參數被設成 800×1200，實際回報到 1275，越靠邊越偏）
+  - **相機完全不能用**（log：`mtkcamera: opening 1920x1080@30: the camera refused`）
+  - 音效等其他硬體也可能異常
   - `ro.oem.product.model` 顯示成 10 吋 blueberry
 
 ## 已完成的修正

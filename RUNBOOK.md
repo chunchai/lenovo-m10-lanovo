@@ -15,8 +15,11 @@
 | Smart Display 7 | `ivy` | 7 吋 1024×600 | `fb0/modes` → `1024x600` |
 
 - 不確定時，先進 fastboot 讀 `fastboot getvar all`（看 `product`、`at-attest-uuid`），或開機後讀上面幾項。
-- **M10 絕對不要刷 blueberry 的 XDA Debug 韌體**：能開機，但 goodix 觸控上限會是錯的（800×1200，實際到 1275），
-  造成觸控越靠邊越偏；相機/音效也可能異常。M10 要用下面 SD-X501F 專用韌體。
+- **M10 絕對不要刷 blueberry（非日版）的 XDA Debug 韌體**：能開機，但實測會
+  1. **觸控偏移**：goodix 上限被設定成 800×1200，但這台實際回報到 1275，越靠邊越偏；
+  2. **相機完全不能用**：log 出現 `mtkcamera: opening 1920x1080@30: the camera refused`；
+  3. 音效等其他硬體也可能異常。
+  M10 一定要用下面 SD-X501F 專用韌體。
 
 ---
 
@@ -188,8 +191,8 @@ adb -s <序號> shell 'getprop init.svc.lanovod; ip -4 addr show wlan0'
   `setprop ctl.start lanovo_wpa`，確認 `/data/misc/wifi/sockets` 存在。
 - **`lanovo install` 卡住不返回**：若卡在 `setprop ctl.start lanovo_wpa`（已知情況），
   直接重開機後重跑 install。
-- **刷 blueberry 韌體到 M10 的症狀**：觸控越靠邊越偏、`goodix ... 800 1200`、
-  相機/音效異常 → 改刷第 5 節 A 的專用韌體。
+- **刷 blueberry（非日版）韌體到 M10 的症狀**：觸控越靠邊越偏（`goodix ... 800 1200`）、
+  相機完全不能用（log：`the camera refused`），可能還有音效異常 → 改刷第 5 節 A 的專用韌體。
 - **Windows 上 flash-all.bat「not recognized」**：本機 `NoDefaultCurrentDirectoryInExePath=1`，
   用 `.\flash-all.bat` 或 `cmd /c cd /d <dir> && .\flash-all.bat`。
 - **fastboot 看不到裝置**：確認 PID 是 `18D1:D00D`（fastboot 介面）且 WinUSB 已綁、

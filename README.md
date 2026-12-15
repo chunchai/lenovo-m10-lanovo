@@ -18,10 +18,12 @@ firmware images, tools, or credentials.
 | SoC | Qualcomm msm8x53 (Android Things 8.1, API 27) |
 
 The M10 is **not** the same device as the regular Smart Display 10 (`blueberry`, SD-X701B,
-1920 × 1200). Flashing the generic blueberry Android 8.1 debug firmware works well enough to
-boot, but on an M10 it leaves the Goodix touch controller configured for an 800 × 1200 range while
-the digitizer actually reaches ~1275. LANovo then scales touches against the wrong maximum, so
-taps drift more and more toward the edge of the screen. Camera/audio behaviour can also suffer.
+1920 × 1200). Flashing the generic, non-Japanese blueberry Android 8.1 debug firmware works well
+enough to boot, but on an M10 it leaves the Goodix touch controller configured for an 800 × 1200
+range while the digitizer actually reaches ~1275. LANovo then scales touches against the wrong
+maximum, so taps drift more and more toward the edge of the screen. With that firmware the
+**camera does not work either** (`mtkcamera: opening 1920x1080@30: the camera refused`), and audio
+behaviour can suffer as well.
 
 **Use the device-specific SD-X501F firmware instead:**
 [daivietpda/SD-X501F-firmware](https://github.com/daivietpda/SD-X501F-firmware/releases)
