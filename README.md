@@ -37,6 +37,14 @@ taps drift more and more toward the edge of the screen. Camera/audio behaviour c
 - LANovo 0.0.12: lanovod running, GUI at 1280 × 800, ESPHome native API on port 6053
 - Wi-Fi joined, DHCP address on the LAN, Home Assistant can reach the device
 
+## Firmware backup
+
+A copy of the SD-X501F rooted slot A package used for this device is attached to the
+[firmware-sd-x501f-v1.1 release](https://github.com/chunchai/lenovo-m10-lanovo/releases/tag/firmware-sd-x501f-v1.1)
+of this private repository, together with its SHA-256 checksum. It is third-party firmware
+published by [daivietpda](https://github.com/daivietpda/SD-X501F-firmware) and is kept only as a
+recovery backup for the device owner. See the release notes for the source, hash and warnings.
+
 ## Documents
 
 - **[RUNBOOK.md](RUNBOOK.md)** — the complete re-flash procedure: identifying the model,
