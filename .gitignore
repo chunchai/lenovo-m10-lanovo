@@ -1,0 +1,23 @@
+# Firmware images and archives are never committed
+*.img
+*.zip
+*.7z
+*.tar
+*.gz
+
+# Tools and build output
+tools/
+bin/
+*.exe
+*.dll
+
+# Logs and captures
+*.log
+*.png
+*.jpg
+
+# Local credentials / tokens
+.env
+*.pfx
+*.pem
+*.token
