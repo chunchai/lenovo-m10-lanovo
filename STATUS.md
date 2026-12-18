@@ -38,6 +38,16 @@
   但裝置會用 /data 裡已存的 `FeiNick_35-3_IOT` 設定自動連上；
   DHCP 由 lanovod 提供，若重開後沒 IP，`setprop ctl.restart lanovod` 一次即可。
 
+## 繁體中文語系（2026-12-18）
+
+- 新增 `zh-TW.yaml`（libcountertop `pkg/say/messages/`，2,437 條）並本地化時鐘日期
+  （`clockview/reading.go`：`12月18日 星期五`、`上午/下午`）。
+- 以自訂 lanovod（`D:\RTK_AI\lanovod-zh`，go build linux/arm，無 payload tag）部署到
+  HUA08MAK；`state.json` 的 `screen.language = "zh-TW"`。
+- 截圖確認中文字型正常、日期為繁體中文。語音 `.sentence` 規則仍為英文（本地 `pkg/voice`
+  沒有中文解析，使用者表示不需要語音）。
+- 檔案：`translations/zh-TW.yaml`、建置步驟見 RUNBOOK 第 10 節。
+
 ## 待確認 / 待辦
 
 - [ ] 使用者實測觸控是否已準（重點：四角與中央）

@@ -206,3 +206,34 @@ adb -s <序號> shell 'getprop init.svc.lanovod; ip -4 addr show wlan0'
   建議先用 daivietpda 的 EDL 腳本 `--backup-dir` 備份目標分區（需要 QDLoader 9008 驅動 + pyserial）。
 - 不要把 AVB 重新上鎖（尤其刷了非原簽章映像時），可能無法開機。
 - 各機型都可用 fastboot/EDL 重刷恢復。
+
+---
+
+## 10. 繁體中文語系（自訂 lanovod build）
+
+LANovo 0.0.12 內建 en/de/it/nl/vi，沒有中文。做法：
+
+1. 在 `libcountertop/pkg/say/messages/` 放入 `zh-TW.yaml`（本 repo 的 `translations/zh-TW.yaml`，
+   對齊 0.0.12 的 libcountertop commit `61a2eb9`；2,437 條字串，`.sentence` 語音語法與
+   `.example` 保留英文）。
+2. 日期字串在地化：`libcountertop/pkg/display/clockview/reading.go` 的 `Read()` 原本硬編碼
+   `at.Format("Monday, 2 January")` 與 `PM`。對 `zh*` 語系改成 `12月18日 星期五` 與 `上午/下午`。
+3. 在 LANovo 加入 replace 並交叉編譯（不需 payload tag，裝置上的 native parts 已存在）：
+   ```powershell
+   cd D:\RTK_AI\LANovo
+   go mod edit -replace github.com/ygelfand/libcountertop=../libcountertop
+   $env:GOOS='linux'; $env:GOARCH='arm'; $env:GOARM='7'; $env:CGO_ENABLED='0'
+   go build -ldflags "-s -w -X github.com/ygelfand/LANovo/internal/layout.Version=0.0.12-zhTW" -o D:\RTK_AI\lanovod-zh ./cmd/lanovod
+   ```
+4. 安裝到裝置（lg 選擇 繁體中文）：
+   ```powershell
+   .\lanovo.exe install --binary D:\RTK_AI\lanovod-zh --serial <序號> --name "<名稱>" --ssid "<SSID>" --password "<密碼>" --yes --reboot
+   ```
+   語言也可直接改 `/data/misc/lanovo/state.json` 的 `"screen": { "language": "zh-TW" }`，
+   再 `adb shell setprop ctl.restart lanovod`。
+5. 驗證：`adb exec-out screencap -p > screen.png` 應看到中文（CJK 字型 0.0.12 已內建）。
+
+注意：日後若用官方新版 `lanovo install` 更新，會覆蓋成官方 lanovod（沒有 zh-TW）；
+需要保留 `D:\RTK_AI\lanovod-zh` 或重做上面的 build。`go test ./pkg/say` 可用來驗證
+「每語言涵蓋完整字串＋佔位符一致」；`pkg/display/clockview` 在 Windows 上無法跑測試
+（相依的 surface 套件是 Linux syscall），用 `GOOS=linux GOARCH=arm go build` 檢查編譯。

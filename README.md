@@ -69,6 +69,20 @@ All scripts take full paths or resolve them from the repository; they never cont
   needs for `18D1:D00D` (the WinUSB driver itself is installed with
   [Zadig](https://github.com/pbatard/libwdi)).
 
+## Traditional Chinese (zh-TW) UI
+
+LANovo 0.0.12 ships en/de/it/nl/vi message catalogues; it has no Traditional Chinese. A `zh-TW.yaml`
+catalogue (2,437 strings, aligned to the 0.0.12 libcountertop key set) is kept in
+`translations/zh-TW.yaml`. With it added to `libcountertop/pkg/say/messages/` and lanovod rebuilt,
+the language picker shows **繁體中文**.
+
+The clock date and AM/PM suffix are formatted by `libcountertop/pkg/display/clockview/reading.go`
+(hard-coded English for every language); a small patch localizes them for `zh*` languages
+(`12月18日 星期五`, `上午`/`下午`). See `RUNBOOK.md` for the build and deploy commands.
+
+Voice-command grammar (`.sentence` entries) is deliberately left in English, and the local
+voice/time parser in `pkg/voice` has no Chinese language yet.
+
 ## Warnings
 
 - Unlocking wipes user data and is at your own risk. Do **not** re-lock AVB while a non-stock
