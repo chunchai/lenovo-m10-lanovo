@@ -1,5 +1,7 @@
 # Lenovo Smart Display M10 + LANovo — field notes
 
+**繁體中文：[README.zh-TW.md](README.zh-TW.md)**
+
 Working notes, flashing runbook, and helper scripts for turning a **Lenovo Smart Display M10
 (ZA4T0001JP / SD-X501F, codename `m10`)** into a local Home Assistant display with
 [LANovo](https://github.com/ygelfand/LANovo).
