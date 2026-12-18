@@ -83,6 +83,10 @@ The clock date and AM/PM suffix are formatted by `libcountertop/pkg/display/cloc
 Voice-command grammar (`.sentence` entries) is deliberately left in English, and the local
 voice/time parser in `pkg/voice` has no Chinese language yet.
 
+Upstream contribution PR: https://github.com/ygelfand/libcountertop/pull/39 (branch
+`zh-tw-upstream`, based on libcountertop main `66b6464`, which LANovo 0.0.13-dev pins). Once merged,
+official releases will carry 繁體中文 and survive updates.
+
 ## Warnings
 
 - Unlocking wipes user data and is at your own risk. Do **not** re-lock AVB while a non-stock
