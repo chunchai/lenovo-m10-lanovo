@@ -48,6 +48,14 @@
   沒有中文解析，使用者表示不需要語音）。
 - 檔案：`translations/zh-TW.yaml`、建置步驟見 RUNBOOK 第 10 節。
 
+## 音量（2026-12-18）
+
+- 回報音量太小 → 檢查 `/data/misc/lanovo/state.json`：`volume.main = 30`（LANovo 預設 40），
+  其他串流（media/alerts/voice/feedback）都是 100。
+- 將 `main` 改為 `100` 並 `setprop ctl.restart lanovod` → 使用者確認正常。
+- 結論：**設定值問題**，不是硬體/M10 韌體問題，不需要回報上游或改韌體。
+  （LANovo 的 Qualcomm 喇叭路徑沒有硬體音量控制，軟體上限就是 100%；調到 100 即為最大。）
+
 ## 待確認 / 待辦
 
 - [ ] 使用者實測觸控是否已準（重點：四角與中央）
