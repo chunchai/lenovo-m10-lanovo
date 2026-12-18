@@ -9,6 +9,11 @@ Working notes, flashing runbook, and helper scripts for turning a **Lenovo Smart
 This repository contains documentation and scripts only. It deliberately does **not** include
 firmware images, tools, or credentials.
 
+<p align="center">
+  <img src="assets/m10-lanovo.webp" alt="Lenovo Smart Display M10 showing the LANovo clock in Traditional Chinese" width="360">
+</p>
+<p align="center"><em>Lenovo Smart Display M10 running LANovo (SD-X501F firmware, zh-TW interface).</em></p>
+
 ## What the device is
 
 | | |

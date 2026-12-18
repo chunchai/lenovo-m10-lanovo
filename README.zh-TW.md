@@ -8,6 +8,11 @@
 
 本 repo 只包含文件與腳本，刻意**不包含**韌體映像、工具執行檔或任何憑證。
 
+<p align="center">
+  <img src="assets/m10-lanovo.webp" alt="Lenovo Smart Display M10 顯示 LANovo 繁體中文時鐘畫面" width="360">
+</p>
+<p align="center"><em>Lenovo Smart Display M10 執行 LANovo（SD-X501F 專用韌體、繁體中文介面）。</em></p>
+
 ## 這台裝置是什麼
 
 | | |
