@@ -77,14 +77,23 @@ LANovo 0.0.12 內建 en/de/it/nl/vi 的介面字串，沒有繁體中文。`tran
 `libcountertop/pkg/say/messages/` 並重新編譯 lanovod 後，語言選單就會出現 **繁體中文**。
 
 時鐘日期與 12 小時制前綴原本在 `libcountertop/pkg/display/clockview/reading.go` 對所有語系都硬編碼
-英文；小 patch 讓 `zh*` 語系顯示 `12月18日 星期五` 與 `上午`/`下午`。編譯與部署指令見
-`RUNBOOK.md` 第 10 節。
+英文。上游的改法改為語言中立：日期排列順序、星期/月份名稱與上午/下午都改由 `say` 訊息目錄提供
+（`clock.reading.date` 範本，帶 `Weekday`/`Day`/`Month`；`common.day.*`、`common.month.*`、
+`clock.reading.am`/`pm`），zh-TW 只需要語系目錄、不需要程式碼分支。裝置端 0.0.12 的建置仍沿用
+`RUNBOOK.md` 第 10 節原本的 `zh*` patch；編譯與部署指令見該節。
 
 語音命令語法（`.sentence` 條目）刻意保留英文，`pkg/voice` 的本地時間/語音解析目前也還沒有中文。
 
-上游 PR：https://github.com/ygelfand/libcountertop/pull/39
-（branch `zh-tw-upstream`，基於 LANovo 0.0.13-dev 綁定的 libcountertop main `66b6464`）。
-合併後官方版本就會內建繁體中文，更新也不會消失。
+上游 PR：
+
+- https://github.com/ygelfand/libcountertop/pull/39 — zh-TW 訊息目錄（branch `zh-tw-upstream`，
+  已 rebase 到 main `271f4df`）
+- https://github.com/ygelfand/libcountertop/pull/40 — 改由訊息目錄提供時鐘日期與上午/下午
+  （branch `clock-reading-locale`）
+
+兩個 PR 合併後官方版本就會內建繁體中文，更新也不會消失。兩個 PR 共用目錄完整性測試，
+後合併的那個要補上另一邊的 zh-TW 時鐘字串（`1月`…`12月`、`'{{.Month}}{{.Day}}日 {{.Weekday}}'`、
+`上午`/`下午`）。
 
 ## 注意事項
 

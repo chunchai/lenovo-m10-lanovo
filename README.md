@@ -84,15 +84,26 @@ catalogue (2,437 strings, aligned to the 0.0.12 libcountertop key set) is kept i
 the language picker shows **繁體中文**.
 
 The clock date and AM/PM suffix are formatted by `libcountertop/pkg/display/clockview/reading.go`
-(hard-coded English for every language); a small patch localizes them for `zh*` languages
-(`12月18日 星期五`, `上午`/`下午`). See `RUNBOOK.md` for the build and deploy commands.
+(hard-coded English for every language). The upstream rework is language-neutral: the date word
+order, weekday/month names and the AM/PM suffix come from the `say` message catalogue
+(`clock.reading.date` template over `Weekday`/`Day`/`Month`, `common.day.*`, `common.month.*`,
+`clock.reading.am`/`pm`), so zh-TW needs only catalogue entries, not code. The 0.0.12 device
+build still uses the earlier `zh*` patch described in `RUNBOOK.md`; see there for the build and
+deploy commands.
 
 Voice-command grammar (`.sentence` entries) is deliberately left in English, and the local
 voice/time parser in `pkg/voice` has no Chinese language yet.
 
-Upstream contribution PR: https://github.com/ygelfand/libcountertop/pull/39 (branch
-`zh-tw-upstream`, based on libcountertop main `66b6464`, which LANovo 0.0.13-dev pins). Once merged,
-official releases will carry 繁體中文 and survive updates.
+Upstream PRs:
+
+- https://github.com/ygelfand/libcountertop/pull/39 — the zh-TW message catalogue (branch
+  `zh-tw-upstream`, rebased onto main `271f4df`)
+- https://github.com/ygelfand/libcountertop/pull/40 — language-neutral clock date and AM/PM
+  formatting from the message catalogue (branch `clock-reading-locale`)
+
+Once both are merged, official releases will carry 繁體中文 and survive updates. The two PRs
+share the catalogue completeness test, so the second one to land adds the other's zh-TW clock
+strings (`1月`…`12月`, `'{{.Month}}{{.Day}}日 {{.Weekday}}'`, `上午`/`下午`).
 
 ## Warnings
 

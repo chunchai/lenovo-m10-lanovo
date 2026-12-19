@@ -56,6 +56,40 @@
 - 結論：**設定值問題**，不是硬體/M10 韌體問題，不需要回報上游或改韌體。
   （LANovo 的 Qualcomm 喇叭路徑沒有硬體音量控制，軟體上限就是 100%；調到 100 即為最大。）
 
+## 0.0.14-dev 更新後找回中文化（2026-12-19）
+
+- 裝置更新到 `0.0.14-dev.1797649762`（`/system/bin/lanovod` 的 sha256 與該 release asset 一致；
+  dev 通道），官方版沒有 zh-TW → 介面變回英文，`state.json` 的 `language` 仍是 `zh-TW`。
+- 以同版本重建自訂 lanovod：
+  - LANovo tag `0.0.14-dev.1797649762`（其 libcountertop 綁 `1f853fdfd1d7`）
+  - 本地 libcountertop 分支 `m10-0.0.14-dev`（commit `ff6fa14`）：PR #39 的 `zh-TW.yaml`（含 main 新增的 5 條）
+    + PR #40 的語言中立時鐘本地化（commit `e356ea9`）+ zh-TW 時鐘字串
+    （`common.month.*` = `1月`…`12月`、`clock.reading.date`、`am`/`pm`）
+  - 產物 `D:\RTK_AI\lanovod-zh-0.0.14`（Version `0.0.14-dev.1797649762-zhTW`，linux/arm，無 payload tag）
+- 部署：`setprop ctl.stop lanovod` → `blockdev --setrw /dev/block/bootdevice/by-name/system_a` →
+  `mount -o remount,rw /` → push 到 `/system/bin/lanovod` → `chmod 755; restorecon` →
+  `mount -o remount,ro /` → `setprop ctl.start lanovod`
+- 備份：官方原檔 `D:\RTK_AI\lanovod-0.0.14-official`、裝置 `/data/local/tmp/lanovod.official.bak`
+- 驗證：截圖（`display_zh_0014b.png`）設定頁為繁體中文、版本列 `0.0.14-dev.1797649762-zhTW`、
+  `init.svc.lanovod=running`、IP 192.168.100.179。
+- ⚠ 上游 PR 合併前，按 UI 更新會再被官方版覆蓋（channel 目前是 `dev`）；更新後要重新做上面的
+  重建與替換。
+
+## 上游 PR（2026-12-19）
+
+- 維護者 ygelfand 在 PR #39 回覆：clock 本地化要拆出去，不要用 `if chinese()`，要用語言中立
+  的方式；並確認 zh-TW 翻譯是否由繁體中文母語人士校對。
+- 已處理：
+  - PR #39（`zh-tw-upstream`）rebase 到上游 main `271f4df`，只留 `pkg/say/messages/zh-TW.yaml`
+    （補上 main 新增的 5 條 doorbell/music 字串），`go test ./pkg/say` 通過。
+  - 另開 PR #40（`clock-reading-locale`）：`clockview.Read` 的日期順序、星期/月份名稱、
+    上午/下午改由訊息目錄提供（`clock.reading.date`/`am`/`pm`、`common.month.*`，
+    重用 `common.day.*`），de/it/nl/vi 一併補翻譯。
+  - 已回覆 PR #39，確認翻譯由繁體中文母語人士（本人）校對。
+- 待辦：兩個 PR 有合併順序相依（新增字串要由後合併的那個補齊）。等 PR #40 合併後，
+  把 zh-TW 的時鐘字串補進 PR #39：`common.month.jan..dec` = `1月`…`12月`、
+  `clock.reading.date: '{{.Month}}{{.Day}}日 {{.Weekday}}'`、`clock.reading.am`/`pm` = `上午`/`下午`。
+
 ## 待確認 / 待辦
 
 - [ ] 使用者實測觸控是否已準（重點：四角與中央）
